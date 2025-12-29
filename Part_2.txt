@@ -1,0 +1,57 @@
+companies (
+  id BIGINT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL
+)
+
+warehouses (
+  id BIGINT PRIMARY KEY,
+  company_id BIGINT NOT NULL,
+  name VARCHAR(255),
+  FOREIGN KEY (company_id) REFERENCES companies(id)
+)
+
+products (
+  id BIGINT PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  sku VARCHAR(100) UNIQUE NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  product_type VARCHAR(50),
+  low_stock_threshold INT
+)
+
+inventory (
+  id BIGINT PRIMARY KEY,
+  product_id BIGINT NOT NULL,
+  warehouse_id BIGINT NOT NULL,
+  quantity INT NOT NULL,
+  UNIQUE (product_id, warehouse_id),
+  FOREIGN KEY (product_id) REFERENCES products(id),
+  FOREIGN KEY (warehouse_id) REFERENCES warehouses(id)
+)
+
+inventory_history (
+  id BIGINT PRIMARY KEY,
+  inventory_id BIGINT NOT NULL,
+  change_quantity INT,
+  reason VARCHAR(255),
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+)
+
+suppliers (
+  id BIGINT PRIMARY KEY,
+  name VARCHAR(255),
+  contact_email VARCHAR(255)
+)
+
+product_suppliers (
+  product_id BIGINT,
+  supplier_id BIGINT,
+  PRIMARY KEY (product_id, supplier_id)
+)
+
+product_bundles (
+  bundle_id BIGINT,
+  child_product_id BIGINT,
+  quantity INT,
+  PRIMARY KEY (bundle_id, child_product_id)
+)
